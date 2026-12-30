@@ -1,0 +1,22 @@
+AviList Core Team. 2026. AviList: The Global Avian Checklist, v2026.
+https://doi.org/10.2173/avilist.v2026
+https://www.avilist.org/checklist/v2026/
+
+Copyright © 2026 AviList Core Team. The checklist and the BirdHub
+projection of the checklist are provided under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+BirdHub extracted sequence, rank, order, family, English name, extinction
+status, Cornell code, Avibase ID and scientific name from AviList Explorer.
+Subspecies and all other fields were omitted. BirdHub builds an offline
+SQLite index and normalized search terms from these fields. These changes
+are by BirdHub. No endorsement by the AviList Core Team is implied.
+
+Source
+https://explore.avilist.org/data/avilist-2026.json
+
+Source SHA-256
+0f00995c819903e35eaee65cf5313193868362f1a6383e05949fe3d3600a8b39
+
+avilist.tsv SHA-256
+55c569bfb3e4d5654534149d3b683aaeb0b4a909039d10bbbb5feb14e399e558

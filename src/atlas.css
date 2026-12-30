@@ -1,0 +1,146 @@
+/* Shared navigation */
+.sidebar .brand { height: 72px; flex: none; }
+.sections { padding: 0 0 12px; }
+.sections button { font-weight: 500; }
+.sidebar .primary.import { margin: 14px 2px 0; }
+.sidebar .primary.import + nav { padding: 13px 0; }
+.sidebar .storage { height: 50px; flex: none; }
+.workspace[hidden] { display: none; }
+.workspace.atlas:not([hidden]) { grid-template-columns: clamp(235px,22vw,320px) minmax(0,1fr); }
+.atlas .top { height: 72px; gap: 16px; }
+.atlas .top h1 { white-space: nowrap; }
+.atlas .search { width: min(24vw,305px); }
+.atlas .search button { flex: none; }
+.atlas .search button svg { width: 14px; }
+.atlas-mode { display: flex; background: #202525; border: 1px solid var(--line); padding: 3px; border-radius: 9px; }
+.atlas-mode button { font-size: 13px; gap: 6px; height: 29px; padding: 0 12px; white-space: nowrap; color: #acb6b2; border-radius: 6px; }
+.atlas-mode svg { width: 15px; }
+.atlas-mode button[aria-pressed=true] { background: #344a41; color: #b4e8cb; box-shadow: 0 1px 4px #0002; }
+.atlas-summary,.atlas-summary label,.tree-title,.release,.lineage,.lineage span,.album-toolbar,.album-tabs,.album-caption,.species-heading,.search-count { display: flex; align-items: center; }
+.atlas-summary { gap: 14px; padding: 0 30px; height: 64px; flex: none; font-size: 13px; color: var(--muted); }
+.atlas-summary b { font-size: 16px; font-weight: 550; color: #e1e9e6; margin: 0 2px; }
+.atlas-summary span:first-child b { color: var(--green); }
+.atlas-summary label { font-size: 12px; gap: 6px; cursor: pointer; }
+.atlas-summary input { accent-color: #83cfa8; cursor: pointer; }
+.atlas-summary .select { font-size: 13px; }
+.atlas-body { flex: 1; min-height: 0; overflow: auto; padding: 0 30px 28px; }
+.atlas-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; min-height: 240px; height: 86%; }
+.atlas-empty p { color: var(--muted); font-size: 14px; max-width: 470px; overflow-wrap: anywhere; }
+.atlas-empty > svg { width: 48px; height: 48px; color: #70847c; stroke-width: 1.35; }
+.first-species img { width: min(64%,520px); max-height: 29vh; object-fit: contain; }
+.first-species h2 { font-size: 24px; }
+.first-species .primary { margin-top: 10px; }
+
+/* Nested taxonomy */
+.taxonomy { display: flex; flex: 1; min-height: 0; flex-direction: column; }
+.tree-title { margin: 11px 0 5px 12px; justify-content: space-between; }
+.tree-title svg { width: 15px; }
+.all-species { font-size: 13px; padding: 9px 11px; margin-bottom: 4px; }
+.all-species small { margin-left: auto; color: inherit; opacity: .85; }
+.all-species[aria-pressed=true],.taxon.chosen { color: var(--green); background: var(--chosen); }
+.atlas-tree { flex: 1; min-height: 0; overflow: auto; padding-bottom: 10px; }
+.atlas-tree p { color: var(--dim); font-size: 12px; padding: 8px 13px; line-height: 1.8; }
+.taxa .taxa { margin-left: 12px; border-left: 1px solid #ffffff0d; padding-left: 3px; }
+.taxon { display: flex; align-items: center; color: #c6cecb; border-radius: 6px; margin: 1px 0; scroll-margin: 15px; }
+.taxon:not(.chosen):hover { background: var(--hover); }
+.taxon .toggle { width: 23px; height: 30px; flex: none; }
+.taxon .toggle:hover { background: #ffffff12; }
+.taxon-name { height: 32px; font-size: 13px; justify-content: flex-start; gap: 5px; flex: 1; min-width: 0; padding: 0 9px 0 3px; }
+.taxon-name:hover:not(:disabled) { background: transparent; }
+.taxon-name.absent { color: #919b99; }
+.taxon-name small { font-size: 11px; }
+.taxon-name .taxon-count { margin-left: auto; }
+.taxon-name svg { width: 13px; color: var(--green); }
+.leaf-dot { height: 4px; width: 4px; margin: 0 5px; border-radius: 50%; background: #5e6966; flex: none; }
+.release { padding: 12px; color: var(--dim); gap: 8px; font-size: 12px; }
+.release svg { width: 14px; }
+
+/* Personal covers and catalogue rows */
+.species-grid,.album-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(235px,100%),1fr)); gap: 26px 19px; }
+.species-tile { display: flex; text-align: left; justify-content: flex-start; min-width: 0; }
+.species-cover,.album-image { display: block; position: relative; border-radius: 9px; overflow: hidden; width: 100%; aspect-ratio: 3/2; background: #0b0e0e; }
+.species-cover .photo-backdrop { object-fit: cover; filter: blur(16px); opacity: .45; transform: scale(1.25); }
+.species-grid .species-tile { flex-direction: column; align-items: stretch; border-radius: 10px; gap: 12px; }
+.species-grid .species-tile:not(:disabled):hover { color: var(--green); background: transparent; }
+.species-grid .species-tile:hover .species-cover,.album-image:hover { box-shadow: 0 0 0 1.5px var(--green); }
+.species-cover .stack { top: auto; right: 10px; bottom: 10px; padding: 4px 8px; background: #0d1414bf; font-size: 12px; }
+.species-text { display: grid; min-width: 0; gap: 3px; padding: 0 3px 4px; }
+.species-text b { font-weight: 550; font-size: 17px; }
+.species-text span { font-size: 13px; color: #bdc8c3; }
+.species-text i { font-size: 12px; color: var(--dim); }
+.species-list { border-top: 1px solid var(--line); }
+.species-list .species-tile { width: 100%; gap: 16px; padding: 12px 10px; border-radius: 0; border-bottom: 1px solid var(--line); }
+.species-list .species-cover { width: 78px; flex: none; aspect-ratio: 1.35; display: grid; place-items: center; border-radius: 6px; }
+.species-list .species-text { flex: 1; gap: 1px; padding: 0; }
+.species-list .species-text b { font-size: 15px; }
+.species-list .classification { flex: 0 0 23%; color: var(--muted); font-size: 12px; line-height: 1.9; }
+.species-tile.missing .species-cover { background: #1a1f1f; color: #53615f; }
+.species-tile.missing .species-cover svg { width: 25px; height: 25px; stroke-width: 1.4; }
+.species-list .collected-status { font-size: 12px; color: var(--green); width: 55px; text-align: right; }
+.species-list .missing,.species-list .missing .collected-status,.missing .species-text span { color: #949f9d; }
+.species-list .species-tile>svg { width: 14px; color: #63716c; }
+.atlas .more { display: flex; margin: 22px auto; }
+.search-count { font-size: 13px; justify-content: space-between; margin-bottom: 13px; color: var(--muted); }
+.scope-heading { margin-bottom: 20px; }
+.scope-heading h2 { margin-top: 8px; font-size: 20px; }
+.scope-heading small { font-weight: 400; margin-left: 14px; }
+
+/* Species and its photographs */
+.album-toolbar { gap: 17px; min-width: 0; margin-bottom: 14px; }
+.album-toolbar .link { margin-left: -6px; flex: none; }
+.lineage { color: var(--muted); font-size: 12px; flex-wrap: wrap; min-width: 0; }
+.lineage svg { width: 13px; margin: 0 5px; color: #697570; }
+.lineage button { padding: 4px 3px; display: block; max-width: 155px; }
+.species-heading { justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+.species-heading h2 { font-size: 28px; letter-spacing: .03em; }
+.species-heading p { color: #c0ccc7; margin-top: 5px; }
+.species-heading i { color: var(--dim); margin-left: 10px; font-size: 13px; }
+.species-heading small { padding: 4px 8px; background: #ffffff0b; border-radius: 5px; font-size: 12px; color: var(--muted); margin-left: 10px; font-weight: 400; vertical-align: middle; letter-spacing: 0; }
+.taxon-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.album-tabs { gap: 18px; border-bottom: 1px solid var(--line); margin-bottom: 19px; }
+.album-tabs button { font-size: 13px; border-radius: 0; padding: 10px 2px; color: var(--muted); border-bottom: 2px solid transparent; }
+.album-tabs button[aria-pressed=true] { color: var(--green); border-color: var(--green); }
+.album-tabs svg { width: 15px; }
+.album-tabs small { margin-left: auto; }
+.album-grid { gap: 20px 16px; }
+.album-grid article { min-width: 0; }
+.album-caption { padding: 5px 0 0 2px; font-size: 13px; }
+.album-caption span { flex: 1; }
+.album-caption .icon { flex: none; }
+.album-caption .icon[aria-pressed=true] { color: var(--green); }
+.album-caption .star[aria-pressed=true] { color: #efc179; }
+.album-caption .star[aria-pressed=true] svg { fill: currentColor; }
+.album-note { padding: 0 2px; color: var(--muted); font-size: 12px; }
+
+/* Fullscreen keeps panning, zoom and next/previous controls available. */
+.viewer.fullscreen { grid-template-rows: minmax(0,1fr); }
+.fullscreen .viewer-header,.fullscreen .film,.fullscreen .viewer-foot,.fullscreen .zoom-tools { display: none; }
+.fs-controls { position: fixed; right: 20px; top: 18px; z-index: 1; display: flex; align-items: center; background: #101411b8; color: #e8efeb; border-radius: 9px; gap: 6px; font-size: 13px; opacity: .44; transition: opacity .15s; }
+.fs-controls:hover,.fs-controls:focus-within { opacity: 1; }
+.fs-controls button { width: 36px; height: 36px; }
+@media(max-width:1060px) {
+  .atlas .top,.atlas-summary { padding: 0 18px; gap: 10px; }
+  .atlas-body { padding-left: 18px; padding-right: 18px; }
+  .atlas-mode button { padding: 0 9px; gap: 5px; }
+  .atlas .top .search { min-width: 165px; }
+  .atlas .top .search kbd { display: none; }
+  .species-list .species-tile { gap: 10px; padding: 10px 4px; }
+}
+@media(max-width:920px) {
+  .atlas-mode svg { display: none; }
+  .atlas .top h1 { font-size: 19px; }
+  .atlas .top,.atlas-summary { gap: 8px; }
+  .atlas-summary { font-size: 12px; }
+  .atlas-summary b { font-size: 14px; }
+}
+@media(max-height:690px) {
+  .sidebar .brand { height: 54px; }
+  .sidebar .brand img { width: 32px; height: 32px; }
+  .sidebar nav button { padding-top: 7px; padding-bottom: 7px; }
+  .sections { padding-bottom: 7px; }
+  .sidebar .storage { height: 40px; }
+  .sidebar .primary.import { margin-top: 9px; padding: 7px; }
+  .atlas .top { height: 60px; }
+  .atlas-summary { height: 48px; }
+  .first-species img { max-height: 23vh; }
+}

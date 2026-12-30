@@ -1,0 +1,8 @@
+*.tsv text eol=lf
+*.json text eol=lf
+*.sql text eol=lf
+*.png binary
+*.icns binary
+*.ico binary
+*.rs text eol=lf
+*.lock text eol=lf

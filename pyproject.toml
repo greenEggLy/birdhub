@@ -1,0 +1,16 @@
+[project]
+name = "birdhub-taxonomy"
+version = "0.1.0"
+description = "Build and inspect BirdHub's offline AviList catalogue"
+requires-python = ">=3.11"
+dependencies = ["pypinyin==0.56.0"]
+
+[dependency-groups]
+refresh = ["python-calamine==0.12.0"]
+dev = ["ruff>=0.12,<1"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100

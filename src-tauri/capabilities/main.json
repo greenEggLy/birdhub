@@ -1,0 +1,9 @@
+{
+  "identifier": "main",
+  "description": "Local gallery window",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen", "core:event:allow-unlisten", "core:window:allow-destroy",
+    "core:window:allow-is-fullscreen", "core:window:allow-set-fullscreen"
+  ]
+}

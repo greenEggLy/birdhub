@@ -1,0 +1,53 @@
+.review-link { padding: 10px; color: #e3bf83; background: #382f22; flex: none; font-size: 13px; margin-bottom: 6px; }
+.review-link svg:last-child { margin-left: auto; width: 14px; }
+dialog.settings { width: min(650px,92vw); max-height: min(88vh,790px); padding: 0; overflow: hidden; }
+dialog.settings[open] { display: flex; flex-direction: column; }
+.settings header { padding: 15px 24px 12px 28px; flex: none; }
+.settings header h2 { font-size: 20px; }
+.settings h2 { font-size: 16px; }
+.settings h3 { margin: 20px 0 3px; color: var(--muted); }
+.settings p { font-size: 13px; color: #acb7b3; line-height: 1.75; margin: 8px 0 16px; }
+.settings p.warn { color: #e7bf80; }
+.settings svg { width: 16px; height: 16px; }
+.settings-tabs,.settings-actions,.settings-feedback,.settings-row,.version-change,.catalogue-version,.safety { display: flex; align-items: center; gap: 10px; flex: none; }
+.settings-tabs { gap: 18px; padding: 0 26px; border-bottom: 1px solid #363d3a; }
+.settings-tabs button { font-size: 13px; padding: 10px 2px 12px; color: var(--muted); border-radius: 0; border-bottom: 2px solid transparent; }
+.settings-tabs button[aria-pressed=true] { color: var(--green); border-color: var(--green); }
+.settings-pane { flex: 1; min-height: 0; overflow: auto; padding: 22px 28px 26px; }
+.settings-actions { flex-wrap: wrap; }
+.settings-actions .primary { padding: 8px 15px; font-size: 13px; height: 36px; }
+.settings-actions .plain { border-color: #434b47; }
+.settings-counts { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding: 15px 0; margin: 15px 0 18px; border-radius: 8px; background: #141918; border: 1px solid #303835; }
+.settings-counts div { display: grid; gap: 3px; text-align: center; border-right: 1px solid #2c3531; }
+.settings-counts div:last-child { border: 0; }
+.settings-counts strong { font-weight: 550; font-size: 17px; }
+.settings-counts span,.backup-meta span,.catalogue-version span { color: var(--muted); font-size: 12px; }
+.settings-divider { margin: 24px 0 16px; border-top: 1px solid #363d3a; }
+.settings-row { justify-content: space-between; gap: 12px; font-size: 13px; padding: 12px 0; }
+.settings-row.bar { padding: 0 0 6px; }
+.settings-row.bar button { margin-right: -6px; }
+.settings-row > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.settings-row > div > svg { display: inline-block; margin: 0 10px; vertical-align: middle; color: var(--dim); }
+.settings-row > span { white-space: nowrap; color: var(--muted); }
+.settings-row .plain { height: 32px; }
+.settings-rows .settings-row + .settings-row { border-top: 1px solid #303735; }
+.settings .backup-meta,.catalogue-version div { display: grid; gap: 3px; }
+.settings .backup-meta b { font-size: 14px; font-weight: 500; }
+.settings .no-backups { margin: 6px 0 0; padding: 16px; border: 1px dashed #46514c; border-radius: 8px; }
+.settings .storage-path { font-size: 12px; color: #ccd6d1; overflow-wrap: anywhere; user-select: text; }
+.catalogue-version,.version-change { padding: 14px 16px; border-radius: 8px; background: #222f29; margin: 14px 0; color: var(--green); }
+.catalogue-version > svg { width: 26px; height: 26px; margin-right: 4px; }
+.catalogue-version b { font-weight: 550; font-size: 16px; }
+.version-change { flex-wrap: wrap; gap: 14px; overflow-wrap: anywhere; }
+.version-change span { color: #bdc8c2; }
+.settings-feedback,.safety { background: #263a32; color: #b8e2cd; font-size: 13px; padding: 10px 28px; line-height: 1.65; overflow-wrap: anywhere; }
+.settings-feedback span { user-select: text; max-height: 90px; overflow: auto; }
+.settings-feedback.warn { background: #3b3020; color: #f2cd93; }
+.safety { align-items: flex-start; border-radius: 7px; padding: 12px; margin-top: 15px; }
+.safety svg { margin-top: 3px; }
+.confirmation { padding: 14px 28px; justify-content: flex-end; border-top: 1px solid #363d3a; }
+.compare { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 13px; }
+.compare td,.compare th { border-bottom: 1px solid #343d39; padding: 7px 12px; text-align: right; }
+.compare th { font-weight: 500; color: var(--muted); background: #171c1a; }
+.compare tr > :first-child { text-align: left; }
+.compare td:last-child { color: var(--green); }

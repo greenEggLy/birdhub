@@ -1,0 +1,114 @@
+name: Release BirdHub
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            platform: macOS-arm64
+            bundle: app
+          - os: windows-2022
+            platform: Windows-x64
+            bundle: nsis
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      TAG: ${{ github.ref_name }}
+      PLATFORM: ${{ matrix.platform }}
+      CARGO_PROFILE_RELEASE_STRIP: symbols
+      CMAKE_POLICY_VERSION_MINIMUM: '3.5'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python tools/check_release.py "$TAG"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install build dependencies
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          python tools/fetch_libraw.py
+          npm ci
+      - name: Test the app and preview engine
+        run: |
+          node --experimental-strip-types --test tests/*.test.mjs
+          npm run build
+          cargo test --manifest-path crates/preview/Cargo.toml --release --locked
+          cargo test --manifest-path src-tauri/Cargo.toml --release --locked
+      - name: Build desktop bundle
+        run: |
+          npm run tauri -- build --ci --bundles "${{ matrix.bundle }}"
+          git diff --exit-code --quiet
+          mkdir artifacts
+      - name: Verify and package macOS
+        if: runner.os == 'macOS'
+        run: |
+          app=src-tauri/target/release/bundle/macos/BirdHub.app
+          test "$(lipo -archs "$app/Contents/MacOS/birdhub")" = arm64
+          codesign --force --sign - "$app"
+          codesign --verify --deep --strict "$app"
+          python tools/check_release.py "$TAG" --app "$app"
+          ditto -c -k --norsrc --noextattr --noqtn --keepParent "$app" "artifacts/BirdHub-$TAG-$PLATFORM.zip"
+      - name: Verify and package Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $packages = @(Get-ChildItem src-tauri/target/release/bundle/nsis -Filter '*x64*setup.exe')
+          if ($packages.Count -ne 1) { throw "Expected one x64 installer" }
+          python tools/check_release.py $env:TAG --nsis $packages[0].FullName
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item -LiteralPath $packages[0].FullName -Destination "artifacts/BirdHub-$env:TAG-$env:PLATFORM-setup.exe"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ${{ matrix.platform }}
+          path: artifacts/BirdHub-${{ github.ref_name }}-${{ matrix.platform }}*
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Publish both packages together
+        working-directory: artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mac="BirdHub-$TAG-macOS-arm64.zip"
+          win="BirdHub-$TAG-Windows-x64-setup.exe"
+          test -s "$mac" && test -s "$win"
+          sha256sum "$mac" "$win" > SHA256SUMS.txt
+          gh release create "$TAG" "$mac" "$win" SHA256SUMS.txt \
+            --verify-tag --title "BirdHub $TAG" \
+            --notes '适用于 Apple 芯片的 Mac 和 64 位 Windows。内置 AviList v2026 基础名录，包含 11,172 个鸟种。支持英文名和学名。可在「设置 → 鸟种名录」导入本机的中文扩展名录。安装包不含个人照片、图库或备份。Mac 版仅作 ad hoc 签名，未经 Apple 公证。Windows 版没有发布者签名。'
